@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 
 type ContactFormValues = {
   firstName: string;
@@ -22,6 +23,7 @@ const initialValues: ContactFormValues = {
 };
 
 export function ContactForm() {
+  const formId = useId();
   const [values, setValues] = useState<ContactFormValues>(initialValues);
 
   function handleChange(field: keyof ContactFormValues) {
@@ -40,46 +42,71 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Input
-          required
-          placeholder="First name *"
-          value={values.firstName}
-          onChange={handleChange("firstName")}
-          aria-label="First name"
-        />
-        <Input
-          required
-          placeholder="Last name *"
-          value={values.lastName}
-          onChange={handleChange("lastName")}
-          aria-label="Last name"
-        />
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${formId}-first-name`} className="sr-only">
+            First name
+          </Label>
+          <Input
+            id={`${formId}-first-name`}
+            required
+            placeholder="First name *"
+            value={values.firstName}
+            onChange={handleChange("firstName")}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${formId}-last-name`} className="sr-only">
+            Last name
+          </Label>
+          <Input
+            id={`${formId}-last-name`}
+            required
+            placeholder="Last name *"
+            value={values.lastName}
+            onChange={handleChange("lastName")}
+          />
+        </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Input
-          required
-          type="tel"
-          placeholder="Phone *"
-          value={values.phone}
-          onChange={handleChange("phone")}
-          aria-label="Phone"
-        />
-        <Input
-          required
-          type="email"
-          placeholder="Email *"
-          value={values.email}
-          onChange={handleChange("email")}
-          aria-label="Email"
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${formId}-phone`} className="sr-only">
+            Phone
+          </Label>
+          <Input
+            id={`${formId}-phone`}
+            required
+            type="tel"
+            placeholder="Phone *"
+            value={values.phone}
+            onChange={handleChange("phone")}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${formId}-email`} className="sr-only">
+            Email
+          </Label>
+          <Input
+            id={`${formId}-email`}
+            required
+            type="email"
+            placeholder="Email *"
+            value={values.email}
+            onChange={handleChange("email")}
+          />
+        </div>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={`${formId}-message`} className="sr-only">
+          Message
+        </Label>
+        <Textarea
+          id={`${formId}-message`}
+          placeholder="How can I help you?"
+          value={values.message}
+          onChange={handleChange("message")}
+          rows={4}
         />
       </div>
-      <Textarea
-        placeholder="How can I help you?"
-        value={values.message}
-        onChange={handleChange("message")}
-        rows={4}
-        aria-label="Message"
-      />
       <Button
         type="submit"
         className="w-fit rounded-full bg-brand-purple px-8 text-white hover:bg-brand-purple-dark"
