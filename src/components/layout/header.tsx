@@ -11,19 +11,25 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navLinks } from "@/data/home";
+import { SiteLogo } from "@/components/shared/site-logo";
+import type { NavLink, SiteName } from "@/types";
 
-export function Header() {
+type HeaderProps = {
+  siteName: SiteName;
+  navLinks: NavLink[];
+};
+
+export function Header({ siteName, navLinks }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="font-serif text-lg">
-          Radhika <span className="italic">Purohit</span>
+        <Link href="/" aria-label="Home">
+          <SiteLogo name={siteName} className="text-lg" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -50,11 +56,11 @@ export function Header() {
           </SheetTrigger>
           <SheetContent side="right">
             <SheetHeader>
-              <SheetTitle className="font-serif">
-                Radhika <span className="italic">Purohit</span>
+              <SheetTitle className="text-lg">
+                <SiteLogo name={siteName} />
               </SheetTitle>
             </SheetHeader>
-            <nav className="flex flex-col gap-6 px-4">
+            <nav aria-label="Mobile" className="flex flex-col gap-6 px-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}

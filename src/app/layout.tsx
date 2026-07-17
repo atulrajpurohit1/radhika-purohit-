@@ -3,6 +3,13 @@ import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingActionButton } from "@/components/layout/floating-action-button";
+import {
+  contactInfo,
+  footerContent,
+  navLinks,
+  siteName,
+  socialLinks,
+} from "@/data/home";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,9 +45,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header />
+        <Header siteName={siteName} navLinks={navLinks} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer
+          siteName={siteName}
+          contactInfo={contactInfo}
+          socialLinks={socialLinks}
+          newsletterConsentLabel={footerContent.newsletterConsentLabel}
+        />
         <FloatingActionButton />
       </body>
     </html>

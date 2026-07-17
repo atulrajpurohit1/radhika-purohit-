@@ -1,15 +1,16 @@
 import { cn } from "@/lib/utils";
+import { RichText } from "@/components/shared/rich-text";
 
 type SectionHeadingProps = {
   eyebrow: string;
-  title: React.ReactNode;
+  heading: string;
   align?: "left" | "center";
   className?: string;
 };
 
 export function SectionHeading({
   eyebrow,
-  title,
+  heading,
   align = "center",
   className,
 }: SectionHeadingProps) {
@@ -25,7 +26,9 @@ export function SectionHeading({
         <span className="h-px w-6 bg-terracotta" aria-hidden />
         {eyebrow}
       </span>
-      <h2 className="font-serif text-3xl leading-tight sm:text-4xl">{title}</h2>
+      <h2 className="text-balance font-serif text-3xl leading-tight sm:text-4xl">
+        <RichText text={heading} />
+      </h2>
     </div>
   );
 }

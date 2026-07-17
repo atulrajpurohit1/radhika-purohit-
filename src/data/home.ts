@@ -3,10 +3,13 @@ import type {
   ContactInfo,
   NavLink,
   ServiceCard,
+  SiteName,
   SocialLink,
   Stat,
   Testimonial,
 } from "@/types";
+
+export const siteName: SiteName = { first: "Radhika", last: "Purohit" };
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
@@ -23,84 +26,134 @@ export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: "#", icon: "linkedin" },
 ];
 
-export const heroStat: Stat = { value: "10+", label: "Years Of experience" };
+export const heroContent = {
+  eyebrow: "Therapy · Education · Research · Art",
+  heading: "Making space for what *words can't reach*.",
+  stat: { value: "10+", label: "Years Of experience" } satisfies Stat,
+  image: {
+    src: "/images/placeholders/portrait.svg",
+    alt: "Portrait of Radhika Purohit",
+  },
+};
 
-export const aboutStats: Stat[] = [
-  { value: "10+", label: "Years Across Practice" },
-  { value: "2,000+", label: "Session Hours" },
-  { value: "600+", label: "Students Reached" },
-];
+export const aboutContent = {
+  eyebrow: "About Me",
+  paragraph:
+    "I'm Radhika Purohit — *an expressive arts therapist, educator and artist*. I work across studios, classrooms and policy rooms, using movement, sound, image and word to help people and institutions grow.",
+  stats: [
+    { value: "10+", label: "Years Across Practice" },
+    { value: "2,000+", label: "Session Hours" },
+    { value: "600+", label: "Students Reached" },
+  ] satisfies Stat[],
+};
 
-export const serviceCards: ServiceCard[] = [
-  {
-    id: "expressive-arts-therapy",
-    title: "Expressive Arts Therapy",
-    image: "/images/service-expressive-arts.jpg",
-    href: "/work-with-me#expressive-arts-therapy",
-  },
-  {
-    id: "education-teacher-training",
-    title: "Education & Teacher Training",
-    image: "/images/service-education-training.jpg",
-    href: "/work-with-me#education-teacher-training",
-  },
-  {
-    id: "policy-research",
-    title: "Policy & Research",
-    image: "/images/service-policy-research.jpg",
-    href: "/work-with-me#policy-research",
-  },
-];
+export const servicesContent = {
+  eyebrow: "Three Threads, One Practice",
+  heading: "Ways we can *work* together — and what I make",
+  services: [
+    {
+      id: "expressive-arts-therapy",
+      title: "Expressive Arts Therapy",
+      image: {
+        src: "/images/placeholders/service-expressive-arts.svg",
+        alt: "Expressive Arts Therapy",
+      },
+      href: "/work-with-me#expressive-arts-therapy",
+    },
+    {
+      id: "education-teacher-training",
+      title: "Education & Teacher Training",
+      image: {
+        src: "/images/placeholders/service-education.svg",
+        alt: "Education & Teacher Training",
+      },
+      href: "/work-with-me#education-teacher-training",
+    },
+    {
+      id: "policy-research",
+      title: "Policy & Research",
+      image: {
+        src: "/images/placeholders/service-policy.svg",
+        alt: "Policy & Research",
+      },
+      href: "/work-with-me#policy-research",
+    },
+  ] satisfies ServiceCard[],
+};
 
-export const bannerItems: BannerItem[] = [
-  {
-    id: "artistic-practice",
-    eyebrow: "Crafted with Purpose",
-    title: "ARTISTIC PRACTICE",
-    subtitle: "Built to Perform",
-    image: "/images/banner-artistic-practice.jpg",
-    colorToken: "yellow",
-  },
-  {
-    id: "field-professional-work",
-    eyebrow: "Crafted with Purpose",
-    title: "FIELD & PROFESSIONAL WORK",
-    subtitle: "Built to Perform",
-    image: "/images/banner-field-professional-work.jpg",
-    colorToken: "blue",
-  },
-  {
-    id: "research-projects",
-    eyebrow: "Crafted with Purpose",
-    title: "RESEARCH PROJECTS",
-    subtitle: "Built to Perform",
-    image: "/images/banner-research-projects.jpg",
-    colorToken: "pink",
-  },
-  {
-    id: "professional-work",
-    eyebrow: "Crafted with Purpose",
-    title: "PROFESSIONAL WORK",
-    subtitle: "Built to Perform",
-    image: "/images/banner-professional-work.jpg",
-    colorToken: "orange",
-  },
-];
+export const excellenceContent = {
+  eyebrow: "Three Threads, One Practice",
+  heading: "Excellence in Every Project",
+  banners: [
+    {
+      id: "artistic-practice",
+      eyebrow: "Crafted with Purpose",
+      title: "ARTISTIC PRACTICE",
+      subtitle: "Built to Perform",
+      image: { src: "/images/placeholders/banner.svg", alt: "Artistic practice" },
+      colorToken: "yellow",
+    },
+    {
+      id: "field-professional-work",
+      eyebrow: "Crafted with Purpose",
+      title: "FIELD & PROFESSIONAL WORK",
+      subtitle: "Built to Perform",
+      image: {
+        src: "/images/placeholders/banner.svg",
+        alt: "Field & professional work",
+      },
+      colorToken: "blue",
+    },
+    {
+      id: "research-projects",
+      eyebrow: "Crafted with Purpose",
+      title: "RESEARCH PROJECTS",
+      subtitle: "Built to Perform",
+      image: { src: "/images/placeholders/banner.svg", alt: "Research projects" },
+      colorToken: "pink",
+    },
+    {
+      id: "professional-work",
+      eyebrow: "Crafted with Purpose",
+      title: "PROFESSIONAL WORK",
+      subtitle: "Built to Perform",
+      image: { src: "/images/placeholders/banner.svg", alt: "Professional work" },
+      colorToken: "orange",
+    },
+  ] satisfies BannerItem[],
+};
 
-export const testimonial: Testimonial = {
-  quote:
-    "Radhika created a room where I could finally put down what I'd been carrying — without having to explain it first.",
-  author: "Therapy client",
-  role: "11 sessions",
-  avatars: [
-    "/images/avatar-1.jpg",
-    "/images/avatar-2.jpg",
-    "/images/avatar-3.jpg",
-  ],
+export const testimonialContent = {
+  eyebrow: "Real Words",
+  heading: "Client Feedback",
+  testimonial: {
+    quote:
+      "Radhika created a room where I could finally put down what I'd been carrying — without having to explain it first.",
+    author: "Therapy client",
+    role: "11 sessions",
+    avatars: [
+      { src: "/images/placeholders/avatar-1.svg", alt: "Client avatar" },
+      { src: "/images/placeholders/avatar-2.svg", alt: "Client avatar" },
+      { src: "/images/placeholders/avatar-3.svg", alt: "Client avatar" },
+    ],
+  } satisfies Testimonial,
+};
+
+export const contactContent = {
+  eyebrow: "Say Hello",
+  heading: "Let's Contact *With Me*",
+  image: {
+    src: "/images/placeholders/contact-photo.svg",
+    alt: "Radhika Purohit on a call",
+  },
 };
 
 export const contactInfo: ContactInfo = {
   phone: "+91 9003 30 1417",
   email: "radhika@gmail.com",
   location: "Warne Park Street, FL 33157, New York",
+};
+
+export const footerContent = {
+  newsletterConsentLabel: "See updated information and blog tips",
 };

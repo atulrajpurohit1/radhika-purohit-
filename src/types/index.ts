@@ -1,3 +1,8 @@
+export type ImageField = {
+  src: string;
+  alt: string;
+};
+
 export type NavLink = {
   label: string;
   href: string;
@@ -9,6 +14,11 @@ export type SocialLink = {
   icon: "facebook" | "instagram" | "linkedin";
 };
 
+export type SiteName = {
+  first: string;
+  last: string;
+};
+
 export type Stat = {
   value: string;
   label: string;
@@ -17,7 +27,7 @@ export type Stat = {
 export type ServiceCard = {
   id: string;
   title: string;
-  image: string;
+  image: ImageField;
   href: string;
 };
 
@@ -26,7 +36,7 @@ export type BannerItem = {
   eyebrow: string;
   title: string;
   subtitle: string;
-  image: string;
+  image: ImageField;
   colorToken: "yellow" | "blue" | "pink" | "orange";
 };
 
@@ -34,11 +44,16 @@ export type Testimonial = {
   quote: string;
   author: string;
   role: string;
-  avatars: string[];
+  avatars: ImageField[];
 };
 
 export type ContactInfo = {
   phone: string;
   email: string;
   location: string;
+};
+
+export type SectionCopy = {
+  eyebrow: string;
+  heading: string;
 };
