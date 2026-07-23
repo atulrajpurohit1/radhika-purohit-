@@ -1,5 +1,4 @@
-import { HeroSection } from "@/components/sections/hero-section";
-import { AboutSection } from "@/components/sections/about-section";
+import { HeroAboutSection } from "@/components/sections/hero-about-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { ExcellenceBannerSection } from "@/components/sections/excellence-banner-section";
 import { TestimonialSection } from "@/components/sections/testimonial-section";
@@ -17,17 +16,10 @@ import {
 export default function Home() {
   return (
     <>
-      <HeroSection
-        eyebrow={heroContent.eyebrow}
-        heading={heroContent.heading}
-        stat={heroContent.stat}
-        image={heroContent.image}
+      <HeroAboutSection
+        hero={heroContent}
+        about={aboutContent}
         socialLinks={socialLinks}
-      />
-      <AboutSection
-        eyebrow={aboutContent.eyebrow}
-        paragraph={aboutContent.paragraph}
-        stats={aboutContent.stats}
       />
       <ServicesSection
         eyebrow={servicesContent.eyebrow}

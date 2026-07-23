@@ -8,7 +8,7 @@ type StatItemProps = Stat & {
 export function StatItem({ value, label, className }: StatItemProps) {
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <span className="font-serif text-3xl sm:text-4xl">{value}</span>
+      <span className="font-serif text-4xl font-bold sm:text-5xl">{value}</span>
       <span className="text-sm text-muted-foreground">{label}</span>
     </div>
   );

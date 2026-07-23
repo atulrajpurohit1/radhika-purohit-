@@ -28,7 +28,8 @@ export const socialLinks: SocialLink[] = [
 
 export const heroContent = {
   eyebrow: "Therapy · Education · Research · Art",
-  heading: "Making space for what *words can't reach*.",
+  headingLines: ["Making space", "for what *words*", "*can't reach*."],
+  badgeText: "Therapy · Education · Research · Art · ",
   stat: { value: "10+", label: "Years Of experience" } satisfies Stat,
   image: {
     src: "/images/placeholders/portrait.svg",
@@ -39,11 +40,11 @@ export const heroContent = {
 export const aboutContent = {
   eyebrow: "About Me",
   paragraph:
-    "I'm Radhika Purohit — *an expressive arts therapist, educator and artist*. I work across studios, classrooms and policy rooms, using movement, sound, image and word to help people and institutions grow.",
+    "I'm Radhika Purohit — an *expressive arts therapist, educator and artist*. I work across studios, classrooms and policy rooms, using movement, sound, image and word to help people and *institutions grow*.",
   stats: [
-    { value: "10+", label: "Years Across Practice" },
-    { value: "2,000+", label: "Session Hours" },
-    { value: "600+", label: "Students Reached" },
+    { value: "10+", label: "Years across practice" },
+    { value: "2,000+", label: "Session hours" },
+    { value: "600+", label: "Students reached" },
   ] satisfies Stat[],
 };
 

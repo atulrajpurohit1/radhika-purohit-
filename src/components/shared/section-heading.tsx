@@ -5,6 +5,7 @@ type SectionHeadingProps = {
   eyebrow: string;
   heading: string;
   align?: "left" | "center";
+  level?: "h1" | "h2";
   className?: string;
 };
 
@@ -12,8 +13,11 @@ export function SectionHeading({
   eyebrow,
   heading,
   align = "center",
+  level = "h2",
   className,
 }: SectionHeadingProps) {
+  const Heading = level;
+
   return (
     <div
       className={cn(
@@ -26,9 +30,9 @@ export function SectionHeading({
         <span className="h-px w-6 bg-terracotta" aria-hidden />
         {eyebrow}
       </span>
-      <h2 className="text-balance font-serif text-3xl leading-tight sm:text-4xl">
+      <Heading className="text-balance font-serif text-3xl leading-tight sm:text-4xl">
         <RichText text={heading} />
-      </h2>
+      </Heading>
     </div>
   );
 }
