@@ -2,6 +2,7 @@ import Image from "next/image";
 import { StatItem } from "@/components/shared/stat-item";
 import { SocialIconsRow } from "@/components/shared/social-icons-row";
 import { CircularBadge } from "@/components/shared/circular-badge";
+import { EyebrowBadge } from "@/components/shared/eyebrow-badge";
 import { RichText } from "@/components/shared/rich-text";
 import type { ImageField, SocialLink, Stat } from "@/types";
 
@@ -75,10 +76,7 @@ export function HeroAboutSection({ hero, about, socialLinks }: HeroAboutSectionP
         </div>
 
         <div className="grid gap-8 pb-16 pt-16 lg:grid-cols-[220px_1fr] lg:gap-x-16 lg:pb-24 lg:pt-40">
-          <span className="inline-flex h-fit w-fit items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-medium uppercase tracking-widest text-foreground">
-            <span className="size-1.5 rounded-full bg-terracotta" aria-hidden />
-            {about.eyebrow}
-          </span>
+          <EyebrowBadge text={about.eyebrow} />
 
           <div className="flex flex-col gap-10">
             <p className="max-w-3xl text-balance font-serif text-2xl font-medium leading-snug text-foreground sm:text-[28px]">

@@ -27,8 +27,10 @@ export type Stat = {
 export type ServiceCard = {
   id: string;
   title: string;
+  subtitle: string;
   image: ImageField;
   href: string;
+  colorToken: "orange" | "olive" | "blueGrey";
 };
 
 export type BannerItem = {

@@ -50,34 +50,40 @@ export const aboutContent = {
 
 export const servicesContent = {
   eyebrow: "Three Threads, One Practice",
-  heading: "Ways we can *work* together — and what I make",
+  heading: "Ways we can *work together* — and what I make",
   services: [
     {
       id: "expressive-arts-therapy",
-      title: "Expressive Arts Therapy",
+      title: "Expressive Arts",
+      subtitle: "Therapy",
       image: {
-        src: "/images/placeholders/service-expressive-arts.svg",
+        src: "/images/placeholders/service-placeholder.svg",
         alt: "Expressive Arts Therapy",
       },
       href: "/work-with-me#expressive-arts-therapy",
+      colorToken: "orange",
     },
     {
       id: "education-teacher-training",
-      title: "Education & Teacher Training",
+      title: "Education & Teacher",
+      subtitle: "Training",
       image: {
-        src: "/images/placeholders/service-education.svg",
+        src: "/images/placeholders/service-placeholder.svg",
         alt: "Education & Teacher Training",
       },
       href: "/work-with-me#education-teacher-training",
+      colorToken: "olive",
     },
     {
       id: "policy-research",
-      title: "Policy & Research",
+      title: "Policy &",
+      subtitle: "Research",
       image: {
-        src: "/images/placeholders/service-policy.svg",
+        src: "/images/placeholders/service-placeholder.svg",
         alt: "Policy & Research",
       },
       href: "/work-with-me#policy-research",
+      colorToken: "blueGrey",
     },
   ] satisfies ServiceCard[],
 };
